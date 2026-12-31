@@ -1,6 +1,10 @@
 import {createBrowserRouter} from "react-router";
 import App from "./App";
 import NotFound from "./NotFound";
+import RequirePage from "./guards/RequirePage";
+import Unauthorized from "../features/auth/pages/Unauthorized/Unauthorized";
+import Users from "../features/users/pages/Users/Users";
+import {Page} from "../shared/pages";
 import AuthLayout from "./layouts/AuthLayout/AuthLayout";
 import MainLayout from "./layouts/MainLayout/MainLayout";
 import PatientLayout from "./layouts/PatientLayout/PatientLayout";
@@ -20,11 +24,18 @@ export const router = createBrowserRouter([
         children: [{path: "login", element: <Login />}],
       },
       {
-        element: <MainLayout />,
+        element: <RequirePage />,
         children: [
-          {index: true, element: <HomeDashboard />},
-          {path: "patients/new", element: <CreatePatient />},
-          {path: "doctors/new", element: <CreateDoctor />},
+          {
+            element: <MainLayout />,
+            children: [
+              {index: true, element: <HomeDashboard />},
+              {path: "unauthorized", element: <Unauthorized />},
+              {element: <RequirePage page={Page.Patients} />, children: [{path: "patients/new", element: <CreatePatient />}]},
+              {element: <RequirePage page={Page.Doctors} />, children: [{path: "doctors/new", element: <CreateDoctor />}]},
+              {element: <RequirePage page={Page.Users} />, children: [{path: "users", element: <Users />}]},
+            ],
+          },
         ],
       },
       {

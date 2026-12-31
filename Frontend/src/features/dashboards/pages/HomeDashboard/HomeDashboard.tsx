@@ -1,9 +1,11 @@
 import {Link} from "react-router";
 import {useI18n} from "../../../../i18n";
-import {pages} from "../../../../app/navigation";
+import {allowedPages} from "../../../../app/layouts/MainLayout/navigation";
+import {useSession} from "../../../../auth";
 
 function HomeDashboard() {
   const {t} = useI18n();
+  const pages = allowedPages(useSession());
 
   return (
     <>

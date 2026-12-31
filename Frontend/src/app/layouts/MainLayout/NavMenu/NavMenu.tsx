@@ -2,14 +2,14 @@ import {useEffect, useRef, useState} from "react";
 import {NavLink} from "react-router";
 import {House, Menu, X} from "lucide-react";
 import {useI18n} from "../../../../i18n";
-import {pages} from "../../../navigation";
-
-const links = [{to: "/", label: "home", icon: House} as const, ...pages];
+import {allowedPages} from "../navigation";
+import {useSession} from "../../../../auth";
 
 function NavMenu() {
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const {t} = useI18n();
+  const links = [{to: "/", label: "home", icon: House} as const, ...allowedPages(useSession())];
   const Icon = open ? X : Menu;
 
   // While open, close on Escape or a click outside the menu.

@@ -3,6 +3,7 @@ import Brand from "../../../../shared/components/Brand/Brand";
 import ThemeToggle from "../../../../shared/components/ThemeToggle/ThemeToggle";
 import LanguageSelect from "../LanguageSelect/LanguageSelect";
 import NavMenu from "../NavMenu/NavMenu";
+import ClinicSelect from "../ClinicSelect/ClinicSelect";
 import UserMenu from "../UserMenu/UserMenu";
 
 function Nav() {
@@ -15,6 +16,7 @@ function Nav() {
         </Link>
       </div>
       <div className="flex flex-wrap items-center gap-3">
+        <ClinicSelect />
         <LanguageSelect />
         <ThemeToggle />
         <UserMenu />
