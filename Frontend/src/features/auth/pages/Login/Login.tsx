@@ -1,7 +1,8 @@
 import type {FormEvent} from "react";
 import {useMutation} from "@tanstack/react-query";
 import {Navigate} from "react-router";
-import {login, useSession} from "../../../../auth";
+import {login} from "../../services/tokens";
+import {useSession} from "../../hooks/useSession";
 import {useI18n} from "../../../../i18n";
 
 const input = "w-full rounded-lg border border-line bg-surface p-2.5 text-heading";

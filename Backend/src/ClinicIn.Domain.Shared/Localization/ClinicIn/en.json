@@ -1,6 +1,13 @@
 {
   "Culture": "en",
   "Texts": {
-    
+    "Permission:ClinicIn": "ClinicIn",
+    "Permission:Patients": "Patients",
+    "Permission:Doctors": "Doctors",
+    "Permission:Users": "Users and permissions",
+    "PasswordRequired": "A password is required.",
+    "CannotRemoveOwnAccess": "You cannot delete, deactivate or demote your own account.",
+    "CannotGrantMoreThanOwnAccess": "You cannot manage more access than you have.",
+    "InvalidRole": "Choose a valid role."
   }
 }

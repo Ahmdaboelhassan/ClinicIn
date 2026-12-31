@@ -1,5 +1,8 @@
 import {useQuery} from "@tanstack/react-query";
-import {api, openClinic, Role, useSession} from "../../../../auth";
+import {api} from "../../../../features/auth/services/api";
+import {openClinic} from "../../../../features/auth/services/session";
+import {Role} from "../../../../features/auth/types";
+import {useSession} from "../../../../features/auth/hooks/useSession";
 import {useI18n} from "../../../../i18n";
 
 // Lets a super admin move between clinics. Nobody else sees it.

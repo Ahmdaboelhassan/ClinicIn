@@ -1,7 +1,7 @@
 import {Link} from "react-router";
 import {useI18n} from "../../../../i18n";
 import {allowedPages} from "../../../../app/layouts/MainLayout/navigation";
-import {useSession} from "../../../../auth";
+import {useSession} from "../../../auth/hooks/useSession";
 
 function HomeDashboard() {
   const {t} = useI18n();

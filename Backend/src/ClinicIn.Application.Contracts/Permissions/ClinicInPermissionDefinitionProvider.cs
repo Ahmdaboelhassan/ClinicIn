@@ -1,7 +1,8 @@
 using ClinicIn.Localization;
+using ClinicIn.Pages;
+using System;
 using Volo.Abp.Authorization.Permissions;
 using Volo.Abp.Localization;
-using Volo.Abp.MultiTenancy;
 
 namespace ClinicIn.Permissions;
 
@@ -9,10 +10,12 @@ public class ClinicInPermissionDefinitionProvider : PermissionDefinitionProvider
 {
     public override void Define(IPermissionDefinitionContext context)
     {
-        var myGroup = context.AddGroup(ClinicInPermissions.GroupName);
+        var myGroup = context.AddGroup(ClinicInPermissions.GroupName, L("Permission:ClinicIn"));
 
-        //Define your own permissions here. Example:
-        //myGroup.AddPermission(ClinicInPermissions.MyPermission1, L("Permission:MyPermission1"));
+        foreach (var page in Enum.GetValues<ESystemPages>())
+        {
+            myGroup.AddPermission(ClinicInPermissions.Pages.For(page), L("Permission:" + page));
+        }
     }
 
     private static LocalizableString L(string name)

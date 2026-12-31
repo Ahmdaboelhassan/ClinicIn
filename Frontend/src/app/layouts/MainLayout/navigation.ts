@@ -1,5 +1,6 @@
 import {Stethoscope, UserPlus, Users} from "lucide-react";
-import {hasPage, type Session} from "../../../auth";
+import {hasPage} from "../../../features/auth/permissions";
+import {type Session} from "../../../features/auth/types";
 import {Page} from "../../../shared/pages";
 
 // The staff pages shown in the header menu and as cards on the home page.

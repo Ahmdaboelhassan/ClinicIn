@@ -1,4 +1,5 @@
 using ClinicIn.Entities;
+using ClinicIn.Entities.Auth;
 using ClinicIn.Entities.Patient;
 using Microsoft.EntityFrameworkCore;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
@@ -33,6 +34,7 @@ public class ClinicInDbContext :
     public DbSet<PatientChronicDisease> PatientChronicDiseases { get; set; }
     public DbSet<PatientHabit> PatientHabits { get; set; }
     public DbSet<Branch> Branches { get; set; }
+    public DbSet<UserPage> UserPages { get; set; }
 
     #region Entities from the modules
 
@@ -86,6 +88,14 @@ public class ClinicInDbContext :
         builder.ConfigureBlobStoring();
 
         /* Configure your own tables/entities inside here */
+
+        builder.Entity<UserPage>(b =>
+        {
+            b.ToTable(ClinicInConsts.DbTablePrefix + "UserPages", ClinicInConsts.DbSchema);
+            b.ConfigureByConvention();
+            b.HasIndex(x => new { x.UserId, x.Page }).IsUnique();
+            b.HasOne<IdentityUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
 
         //builder.Entity<YourEntity>(b =>
         //{

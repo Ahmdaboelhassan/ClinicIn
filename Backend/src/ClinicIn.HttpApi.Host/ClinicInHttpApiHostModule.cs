@@ -33,6 +33,7 @@ using Volo.Abp.Autofac;
 using Volo.Abp.Identity;
 using Volo.Abp.Localization;
 using Volo.Abp.Modularity;
+using Volo.Abp.MultiTenancy;
 using Volo.Abp.OpenIddict;
 using Volo.Abp.Security.Claims;
 using Volo.Abp.Studio;
@@ -118,6 +119,11 @@ public class ClinicInHttpApiHostModule : AbpModule
             context.Services.AddRazorPages()
                 .AddRazorRuntimeCompilation();
         }
+
+        Configure<AbpTenantResolveOptions>(options =>
+        {
+            options.TenantResolvers.Insert(0, new SuperAdminTenantResolveContributor());
+        });
 
         ConfigureStudio(hostingEnvironment);
         ConfigureAuthentication(context);

@@ -1,7 +1,9 @@
 import {useState, type FormEvent} from "react";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {Pencil, Trash2} from "lucide-react";
-import {api, Role, useSession} from "../../../../auth";
+import {api} from "../../../auth/services/api";
+import {Role} from "../../../auth/types";
+import {useSession} from "../../../auth/hooks/useSession";
 import {useI18n} from "../../../../i18n";
 import {Page, type PageId} from "../../../../shared/pages";
 

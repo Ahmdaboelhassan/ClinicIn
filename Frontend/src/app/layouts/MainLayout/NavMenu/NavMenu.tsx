@@ -3,7 +3,7 @@ import {NavLink} from "react-router";
 import {House, Menu, X} from "lucide-react";
 import {useI18n} from "../../../../i18n";
 import {allowedPages} from "../navigation";
-import {useSession} from "../../../../auth";
+import {useSession} from "../../../../features/auth/hooks/useSession";
 
 function NavMenu() {
   const [open, setOpen] = useState(false);

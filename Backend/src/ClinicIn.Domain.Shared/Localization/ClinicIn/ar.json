@@ -1,5 +1,13 @@
 {
   "culture": "ar",
   "texts": {
+    "Permission:ClinicIn": "ClinicIn",
+    "Permission:Patients": "المرضى",
+    "Permission:Doctors": "الأطباء",
+    "Permission:Users": "المستخدمون والصلاحيات",
+    "PasswordRequired": "كلمة المرور مطلوبة.",
+    "CannotRemoveOwnAccess": "لا يمكنك حذف حسابك أو تعطيله أو إلغاء صلاحيته كمدير.",
+    "CannotGrantMoreThanOwnAccess": "لا يمكنك إدارة صلاحيات أكثر من صلاحياتك.",
+    "InvalidRole": "اختر دورًا صحيحًا."
   }
 }

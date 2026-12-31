@@ -1,6 +1,8 @@
 import {useQuery} from "@tanstack/react-query";
 import {Navigate, Outlet} from "react-router";
-import {hasPage, reloadAccess, useSession} from "../../auth";
+import {hasPage} from "../../features/auth/permissions";
+import {reloadAccess} from "../../features/auth/services/api";
+import {useSession} from "../../features/auth/hooks/useSession";
 import type {PageId} from "../../shared/pages";
 
 // Lets signed in users through, and only those with the page when one is given.

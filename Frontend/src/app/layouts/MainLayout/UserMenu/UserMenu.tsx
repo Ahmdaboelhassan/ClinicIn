@@ -1,6 +1,7 @@
 import {Link} from "react-router";
 import {CircleUser, LogIn, LogOut} from "lucide-react";
-import {logout, useSession} from "../../../../auth";
+import {logout} from "../../../../features/auth/services/session";
+import {useSession} from "../../../../features/auth/hooks/useSession";
 import {useI18n} from "../../../../i18n";
 
 const item = "inline-flex items-center gap-1.5 text-[15px] text-heading";

@@ -1,6 +1,13 @@
 {
   "culture": "fr",
   "texts": {
-    
+    "Permission:ClinicIn": "ClinicIn",
+    "Permission:Patients": "Patients",
+    "Permission:Doctors": "Médecins",
+    "Permission:Users": "Utilisateurs et autorisations",
+    "PasswordRequired": "Un mot de passe est requis.",
+    "CannotRemoveOwnAccess": "Vous ne pouvez pas supprimer, désactiver ou rétrograder votre propre compte.",
+    "CannotGrantMoreThanOwnAccess": "Vous ne pouvez pas gérer plus d'accès que vous n'en avez.",
+    "InvalidRole": "Choisissez un rôle valide."
   }
 }

@@ -1,4 +1,6 @@
-﻿using Volo.Abp.PermissionManagement;
+﻿using ClinicIn.Services.Auth;
+using Volo.Abp.Authorization.Permissions;
+using Volo.Abp.PermissionManagement;
 using Volo.Abp.SettingManagement;
 using Volo.Abp.Account;
 using Volo.Abp.Identity;
@@ -22,5 +24,11 @@ namespace ClinicIn;
     )]
 public class ClinicInApplicationModule : AbpModule
 {
-
+    public override void ConfigureServices(ServiceConfigurationContext context)
+    {
+        Configure<AbpPermissionOptions>(options =>
+        {
+            options.ValueProviders.Add<PagePermissionValueProvider>();
+        });
+    }
 }
