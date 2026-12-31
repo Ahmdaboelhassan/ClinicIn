@@ -1,5 +1,8 @@
+import {useI18n} from "../../../i18n";
+
 function CreatePatient() {
-  return <h1>Create patient</h1>;
+  const {t} = useI18n();
+  return <h1>{t.createPatient}</h1>;
 }
 
 export default CreatePatient;

@@ -1,13 +1,7 @@
-import {NavLink, Outlet} from "react-router";
+import {Outlet} from "react-router";
 
 function App() {
-  return (
-    <>
-      <main>
-        <Outlet />
-      </main>
-    </>
-  );
+  return <Outlet />;
 }
 
 export default App;

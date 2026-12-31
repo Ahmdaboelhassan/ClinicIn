@@ -1,111 +1,75 @@
+@import "tailwindcss";
+
+/* Theme colors. The dark block overrides them when data-theme is "dark". */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --text: #4a5568;
+  --text-h: #16233b;
+  --bg: #f7f8f7;
+  --surface: #fff;
+  --border: #dde3e4;
+  --code-bg: #eceff0;
+  --brand: #0a5a78;
+  --brand-2: #249c80;
+  --accent: #0d6e80;
+  --accent-bg: rgba(13, 110, 128, 0.08);
+  --logo: url('/Logos/ClinicIn-light.jpg');
+  --logo-bg: #eeeeec;
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(22, 35, 59, 0.1) 0 10px 15px -3px, rgba(22, 35, 59, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --text: #a9b6c9;
+  --text-h: #eef4f8;
+  --bg: #111b2f;
+  --surface: #17233b;
+  --border: #2a3955;
+  --code-bg: #1c2942;
+  --brand: #22b4ca;
+  --brand-2: #92e3c4;
+  --accent: #4fcfd6;
+  --accent-bg: rgba(79, 207, 214, 0.12);
+  --logo: url('/Logos/ClinicIn-dark.jpg');
+  --logo-bg: #17233b;
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Makes the colors above available as classes: bg-surface, text-accent, border-line... */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-body: var(--text);
+  --color-heading: var(--text-h);
+  --color-line: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-bg);
+  --color-logo-bg: var(--logo-bg);
+  --shadow-card: var(--shadow);
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@layer base {
+  body {
+    @apply bg-page font-sans text-body antialiased;
+    font-size: 18px;
+    line-height: 145%;
+    letter-spacing: 0.18px;
+
+    @media (max-width: 1024px) {
+      font-size: 16px;
+    }
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  #root {
+    @apply mx-auto flex min-h-svh max-w-full flex-col border-x border-line text-center;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  h1 {
+    @apply my-8 text-[56px] font-medium tracking-[-1.68px] text-heading max-[1025px]:my-5 max-[1025px]:text-[36px];
   }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
