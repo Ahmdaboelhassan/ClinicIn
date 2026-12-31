@@ -1,9 +1,11 @@
 using System.Text;
 using ClinicIn.Domain.Entities.AUTH;
 using ClinicIn.Domain.IRepositories;
+using ClinicIn.Domain.Utilities;
 using ClinicIn.Infrastructure.Context;
 using ClinicIn.Infrastructure.Identity;
 using ClinicIn.Infrastructure.Repositories;
+using ClinicIn.Services.Services.Shared;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -18,8 +20,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructureLayer(this IServiceCollection services, IConfiguration config)
     {
-        var connectionString = config.GetConnectionString("Default")
-            ?? throw new InvalidOperationException("Connection string 'Default' not found.");
+        var connectionString = GetConnectionString(config);
 
         services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(connectionString));
 
@@ -61,5 +62,23 @@ public static class DependencyInjection
         });
 
         return services;
+    }
+
+    private static string GetConnectionString(IConfiguration config)
+    {
+        var name = ConnectionStringsKeys.CurrentConnection;
+        if (name == ConnectionStringsKeys.AutoChoose)
+            name = string.IsNullOrWhiteSpace(config.GetConnectionString(ConnectionStringsKeys.Production))
+                ? ConnectionStringsKeys.Default
+                : ConnectionStringsKeys.Production;
+
+        var connectionString = config.GetConnectionString(name);
+        if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException($"Connection string '{name}' not found.");
+
+        // Production is always stored encrypted.
+        return name == ConnectionStringsKeys.Production
+            ? AesService.Decrypt(connectionString, AesService.ConnectionKey)
+            : connectionString;
     }
 }

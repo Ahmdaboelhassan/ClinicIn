@@ -20,6 +20,8 @@ dotnet run --project ClinicIn                                                   
 dotnet ef migrations add <Name> --project ClinicIn.Infrastructure --startup-project ClinicIn
 ```
 
+The connection string is chosen in `ConnectionStringsKeys.CurrentConnection`: by default `ConnectionStrings:Production` (AES encrypted, made with `dotnet run --project ClinicIn -- encrypt "<connection string>"`) if it is set, otherwise `ConnectionStrings:Default`.
+
 There are no backend tests. `ClinicIn/ClinicIn.http` has sample requests. Sign in with clinic code `Admin` and user `superadmin`.
 
 ### Frontend (run from `Frontend/`)
