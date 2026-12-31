@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using ClinicIn.Domain.Entities.SH;
 using ClinicIn.Domain.IRepositories;
 using ClinicIn.Services.DTOs;
@@ -34,7 +35,7 @@ public class BranchesService : IBranchesService
     {
         var branch = await _unitOfWork.Branches.Get(id);
         return branch is null
-            ? ResultFactory.Error<BranchDto>(_localizer["BranchNotFound"])
+            ? ResultFactory.Error<BranchDto>(_localizer["BranchNotFound"], statusCode: StatusCodes.Status404NotFound)
             : ResultFactory.Success(ToDto(branch));
     }
 
@@ -56,7 +57,7 @@ public class BranchesService : IBranchesService
     {
         var branch = await _unitOfWork.Branches.Get(model.Id);
         if (branch is null)
-            return ResultFactory.Error<int>(_localizer["BranchNotFound"]);
+            return ResultFactory.Error<int>(_localizer["BranchNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         Apply(branch, model);
         await _unitOfWork.SaveChangesAsync();
@@ -67,7 +68,7 @@ public class BranchesService : IBranchesService
     {
         var branch = await _unitOfWork.Branches.Get(id);
         if (branch is null)
-            return ResultFactory.Error(_localizer["BranchNotFound"]);
+            return ResultFactory.Error(_localizer["BranchNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         _unitOfWork.Branches.Delete(branch);
         await _unitOfWork.SaveChangesAsync();

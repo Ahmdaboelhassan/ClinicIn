@@ -41,6 +41,12 @@ const en = {
   notFound: "Page not found",
   lightMode: "Switch to light mode",
   darkMode: "Switch to dark mode",
+  success: "Success",
+  warn: "Warning",
+  error: "Error",
+  info: "Information",
+  ok: "OK",
+  networkError: "Could not reach the server",
 };
 
 export default en;

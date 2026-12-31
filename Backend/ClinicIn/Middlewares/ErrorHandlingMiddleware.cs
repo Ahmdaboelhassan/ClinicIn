@@ -26,7 +26,7 @@ public class ErrorHandlingMiddleware
         {
             _logger.LogError(ex, "Unhandled error on {Method} {Path}", context.Request.Method, context.Request.Path);
             context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            await context.Response.WriteAsJsonAsync(ResultFactory.Error(_localizer["DefaultError"]));
+            await context.Response.WriteAsJsonAsync(ResultFactory.Error(_localizer["DefaultError"], statusCode: StatusCodes.Status500InternalServerError));
         }
     }
 }

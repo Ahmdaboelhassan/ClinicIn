@@ -1,4 +1,6 @@
 {
+  "SavedSuccessfully": "Enregistré avec succès",
+  "DeletedSuccessfully": "Supprimé avec succès",
   "DefaultError": "Une erreur est survenue",
   "InvalidUsernamePasswordCode": "Code de clinique, nom ou mot de passe incorrect",
   "LockedOut": "Trop de tentatives. Réessayez dans quelques minutes",

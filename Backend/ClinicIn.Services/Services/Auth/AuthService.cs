@@ -71,7 +71,7 @@ public class AuthService : IAuthService
         if (!user.IsActive || (user.Role != ERole.SuperAdmin && branchInactive))
             return ResultFactory.Error<AuthResponse>(_localizer["InactiveUser"]);
 
-        return ResultFactory.Success(await CreateResponse(user, company, user.BranchId), _localizer["LoginSuccessfully"]);
+        return ResultFactory.Success(await CreateResponse(user, company, user.BranchId), _localizer["LoginSuccessfully"].Value);
     }
 
     // Super admin only: returns a new token that works inside the chosen company.
@@ -82,15 +82,15 @@ public class AuthService : IAuthService
             .FirstOrDefaultAsync(u => u.Id == current.UserId);
 
         if (user is not { IsActive: true, IsDeleted: false, Role: ERole.SuperAdmin })
-            return ResultFactory.Error<AuthResponse>(_localizer["NotAllowed"]);
+            return ResultFactory.Error<AuthResponse>(_localizer["NotAllowed"], statusCode: StatusCodes.Status403Forbidden);
 
         var company = await _unitOfWork.Companies.Get(model.CompanyId);
         if (company is null)
-            return ResultFactory.Error<AuthResponse>(_localizer["CompanyNotFound"]);
+            return ResultFactory.Error<AuthResponse>(_localizer["CompanyNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         if (model.BranchId is not null && !await _unitOfWork.Branches.AsQueryable().IgnoreQueryFilters()
                 .AnyAsync(b => b.Id == model.BranchId && b.CompanyId == company.Id && !b.IsDeleted))
-            return ResultFactory.Error<AuthResponse>(_localizer["BranchNotFound"]);
+            return ResultFactory.Error<AuthResponse>(_localizer["BranchNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         return ResultFactory.Success(await CreateResponse(user, company, model.BranchId));
     }
@@ -115,7 +115,7 @@ public class AuthService : IAuthService
         var company = await _unitOfWork.Companies.Get(c => c.TenantCode == code.Trim());
 
         if (company is null)
-            return ResultFactory.Error<CompanyInfoDto>(_localizer["CompanyNotFound"]);
+            return ResultFactory.Error<CompanyInfoDto>(_localizer["CompanyNotFound"], statusCode: StatusCodes.Status404NotFound);
         if (!company.IsActive)
             return ResultFactory.Error<CompanyInfoDto>(_localizer["InActiveCompany"]);
 

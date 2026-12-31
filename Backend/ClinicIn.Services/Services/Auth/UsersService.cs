@@ -53,7 +53,7 @@ public class UsersService : IUsersService
     {
         var user = await Find(id);
         return user is null
-            ? ResultFactory.Error<UserDto>(_localizer["UserNotFound"])
+            ? ResultFactory.Error<UserDto>(_localizer["UserNotFound"], statusCode: StatusCodes.Status404NotFound)
             : ResultFactory.Success(ToDto(user));
     }
 
@@ -77,7 +77,7 @@ public class UsersService : IUsersService
 
         var result = await _userManager.CreateAsync(user, model.Password!);
         return result.Succeeded
-            ? ResultFactory.Success(user.Id)
+            ? ResultFactory.Success(user.Id, _localizer["SavedSuccessfully"].Value)
             : ResultFactory.Error<int>(Describe(result));
     }
 
@@ -85,7 +85,7 @@ public class UsersService : IUsersService
     {
         var user = await Find(model.Id);
         if (user is null)
-            return ResultFactory.Error<int>(_localizer["UserNotFound"]);
+            return ResultFactory.Error<int>(_localizer["UserNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         var userName = model.UserName.Replace(" ", "");
         var error = await Validate(model, userName, user);
@@ -110,7 +110,7 @@ public class UsersService : IUsersService
 
         var result = await _userManager.UpdateAsync(user);
         return result.Succeeded
-            ? ResultFactory.Success(user.Id)
+            ? ResultFactory.Success(user.Id, _localizer["SavedSuccessfully"].Value)
             : ResultFactory.Error<int>(Describe(result));
     }
 
@@ -118,17 +118,19 @@ public class UsersService : IUsersService
     {
         var user = await Find(id);
         if (user is null)
-            return ResultFactory.Error(_localizer["UserNotFound"]);
+            return ResultFactory.Error(_localizer["UserNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         if (user.Id == _currentUser.UserId || (user.Role == ERole.Admin && !_currentUser.IsAdminOrSuperAdmin))
-            return ResultFactory.Error(_localizer["NotAllowed"]);
+            return ResultFactory.Error(_localizer["NotAllowed"], statusCode: StatusCodes.Status403Forbidden);
 
         user.IsDeleted = true;
         user.DeletedBy = _currentUser.UserId;
         user.DeletedAt = DateTime.UtcNow;
         var result = await _userManager.UpdateAsync(user);
 
-        return result.Succeeded ? ResultFactory.Success() : ResultFactory.Error(Describe(result));
+        return result.Succeeded
+            ? ResultFactory.Success(_localizer["DeletedSuccessfully"].Value)
+            : ResultFactory.Error(Describe(result));
     }
 
     private Task<AppUser?> Find(int id)

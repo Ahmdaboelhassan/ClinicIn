@@ -69,7 +69,6 @@ function Users() {
       ]);
     },
   });
-  const error = change.error ?? users.error;
 
   function save(event: FormEvent) {
     event.preventDefault();
@@ -91,8 +90,6 @@ function Users() {
   return (
     <div className="container mx-auto px-4 text-start">
       <h1 className="text-center">{t.users}</h1>
-      {error && <p role="alert" className="mb-3 text-red-600">{error.message}</p>}
-
       <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
         <div className="overflow-x-auto rounded-xl border border-line bg-surface">
           <table className="w-full">

@@ -1,4 +1,6 @@
 {
+  "SavedSuccessfully": "تم الحفظ بنجاح",
+  "DeletedSuccessfully": "تم الحذف بنجاح",
   "DefaultError": "حدث خطأ ما",
   "InvalidUsernamePasswordCode": "رمز العيادة أو اسم المستخدم أو كلمة المرور غير صحيحة",
   "LockedOut": "محاولات كثيرة. حاول بعد دقائق",

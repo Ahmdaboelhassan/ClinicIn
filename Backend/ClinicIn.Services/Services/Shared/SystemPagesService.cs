@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using ClinicIn.Domain.IRepositories;
 using ClinicIn.Services.DTOs;
 using Microsoft.Extensions.Localization;
@@ -30,7 +31,7 @@ public class SystemPagesService : ISystemPagesService
     {
         var page = await _unitOfWork.SystemPages.Get(model.Id);
         if (page is null)
-            return ResultFactory.Error<int>(_localizer["PageNotFound"]);
+            return ResultFactory.Error<int>(_localizer["PageNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         page.Name = model.Name.Trim();
         page.IsActive = model.IsActive;

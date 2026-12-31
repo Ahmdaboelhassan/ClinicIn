@@ -40,7 +40,7 @@ public class PatientsService : IPatientsService
     {
         var patient = await _unitOfWork.Patients.Get(p => p.Id == id, Children);
         return patient is null
-            ? ResultFactory.Error<PatientDto>(_localizer["PatientNotFound"])
+            ? ResultFactory.Error<PatientDto>(_localizer["PatientNotFound"], statusCode: StatusCodes.Status404NotFound)
             : ResultFactory.Success(ToDto(patient));
     }
 
@@ -58,7 +58,7 @@ public class PatientsService : IPatientsService
     {
         var patient = (await _unitOfWork.Patients.GetAllWithTracking(p => p.Id == model.Id, Children)).FirstOrDefault();
         if (patient is null)
-            return ResultFactory.Error<int>(_localizer["PatientNotFound"]);
+            return ResultFactory.Error<int>(_localizer["PatientNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         _unitOfWork.PatientHabits.DeleteRange(patient.Habits);
         _unitOfWork.PatientChronicDiseases.DeleteRange(patient.ChronicDiseases);
@@ -71,7 +71,7 @@ public class PatientsService : IPatientsService
     {
         var patient = await _unitOfWork.Patients.Get(id);
         if (patient is null)
-            return ResultFactory.Error(_localizer["PatientNotFound"]);
+            return ResultFactory.Error(_localizer["PatientNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         _unitOfWork.Patients.Delete(patient);
         await _unitOfWork.SaveChangesAsync();

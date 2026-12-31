@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using ClinicIn.Domain.Entities.AUTH;
 using ClinicIn.Domain.Entities.SH;
 using ClinicIn.Domain.IRepositories;
@@ -43,7 +44,7 @@ public class CompaniesService : ICompaniesService
     {
         var company = await _unitOfWork.Companies.Get(id);
         if (company is null)
-            return ResultFactory.Error<CompanyDto>(_localizer["CompanyNotFound"]);
+            return ResultFactory.Error<CompanyDto>(_localizer["CompanyNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         var pages = await AllPages.Where(p => p.CompanyId == id && p.IsActive).ToListAsync();
         return ResultFactory.Success(ToDto(company, pages));
@@ -77,7 +78,7 @@ public class CompaniesService : ICompaniesService
     {
         var company = await _unitOfWork.Companies.Get(model.Id);
         if (company is null)
-            return ResultFactory.Error<int>(_localizer["CompanyNotFound"]);
+            return ResultFactory.Error<int>(_localizer["CompanyNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         var error = await Validate(model, company.Id);
         if (error is not null)
@@ -102,11 +103,11 @@ public class CompaniesService : ICompaniesService
     {
         var company = await _unitOfWork.Companies.Get(id);
         if (company is null)
-            return ResultFactory.Error(_localizer["CompanyNotFound"]);
+            return ResultFactory.Error(_localizer["CompanyNotFound"], statusCode: StatusCodes.Status404NotFound);
 
         // The company of the super admin cannot be removed.
         if (company.TenantCode.Equals("Admin", StringComparison.OrdinalIgnoreCase))
-            return ResultFactory.Error(_localizer["NotAllowed"]);
+            return ResultFactory.Error(_localizer["NotAllowed"], statusCode: StatusCodes.Status403Forbidden);
 
         _unitOfWork.Companies.Delete(company);
         await _unitOfWork.SaveChangesAsync();

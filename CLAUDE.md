@@ -37,7 +37,7 @@ There is no frontend test runner. The dev server proxies `/api` to the backend.
 ## Backend rules
 
 - Services use `IUnitOfWork` / `IRepository<T>` (and `UserManager<AppUser>` for users), never the DbContext. A new entity needs: the entity, `I<X>Repository` + `<X>Repository`, a property on `IUnitOfWork`, a query filter in `AppDbContext.GlobalFilters.cs`, and a migration.
-- Services return `ResultResponse<T>` (built with `ResultFactory`); controllers derive from `ApiController` and call `Respond`. Messages come from `ClinicIn/Resources/{ar,en,fr}.json`, so add new keys to all three.
+- Services return `ResultResponse<T>` (built with `ResultFactory`); controllers derive from `ApiController` and call `Respond`. Messages come from `ClinicIn/Resources/{ar,en,fr}.json`, so add new keys to all three. A response carries `StatusCode` (also the HTTP status), and one `Message` (`EMessageType` type, body, title); the frontend shows them with SweetAlert2 (`Frontend/src/shared/notifications.ts`, called by `request`), so pages do not render API errors themselves.
 - Services are registered in `ClinicIn.Services/DependencyInjection.cs`.
 
 ### Multi-tenancy

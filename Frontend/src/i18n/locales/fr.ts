@@ -42,6 +42,12 @@ const fr: typeof en = {
   notFound: "Page introuvable",
   lightMode: "Passer en mode clair",
   darkMode: "Passer en mode sombre",
+  success: "Succès",
+  warn: "Attention",
+  error: "Erreur",
+  info: "Information",
+  ok: "OK",
+  networkError: "Impossible de joindre le serveur",
 };
 
 export default fr;

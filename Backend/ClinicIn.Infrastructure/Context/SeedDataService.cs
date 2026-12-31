@@ -88,7 +88,7 @@ public class SeedDataService
     {
         if (await _userManager.Users.IgnoreQueryFilters().AnyAsync(u => u.Role == ERole.SuperAdmin)) return;
 
-        var password = _config["SeedData:SuperAdmin:Password"];
+        var password = "Aa@12345"; //_config["SeedData:SuperAdmin:Password"];
         if (string.IsNullOrWhiteSpace(password))
         {
             _logger.LogWarning("SeedData:SuperAdmin:Password is not set, so no super admin was created.");

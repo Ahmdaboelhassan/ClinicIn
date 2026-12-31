@@ -1,4 +1,6 @@
 {
+  "SavedSuccessfully": "Saved successfully",
+  "DeletedSuccessfully": "Deleted successfully",
   "DefaultError": "Something went wrong",
   "InvalidUsernamePasswordCode": "Wrong clinic code, user name or password",
   "LockedOut": "Too many attempts. Try again in a few minutes",

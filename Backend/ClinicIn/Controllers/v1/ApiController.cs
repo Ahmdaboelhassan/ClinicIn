@@ -12,5 +12,5 @@ namespace ClinicIn.Controllers.v1;
 public abstract class ApiController : ControllerBase
 {
     protected IActionResult Respond(ResultResponse result)
-        => result.IsSucceed ? Ok((object)result) : BadRequest((object)result);
+        => StatusCode(result.StatusCode, (object)result);
 }

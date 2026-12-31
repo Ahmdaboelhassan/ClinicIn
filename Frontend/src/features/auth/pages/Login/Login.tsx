@@ -28,7 +28,6 @@ function Login() {
       <input className={input} name="clinic" placeholder={t.clinicCode} aria-label={t.clinicCode} required />
       <input className={input} name="userName" placeholder={t.userName} aria-label={t.userName} autoComplete="username" required />
       <input className={input} name="password" type="password" placeholder={t.password} aria-label={t.password} autoComplete="current-password" required />
-      {signIn.error && <p role="alert" className="text-red-600">{signIn.error.message}</p>}
       <button type="submit" disabled={signIn.isPending} className="w-full cursor-pointer rounded-lg bg-accent p-2.5 text-page disabled:opacity-60">
         {t.logIn}
       </button>

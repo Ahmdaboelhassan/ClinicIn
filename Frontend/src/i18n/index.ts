@@ -24,6 +24,9 @@ applyToDocument(toLang(store.get()));
 
 export const getLang = () => toLang(store.get());
 
+// For code outside components; inside them use useI18n.
+export const getT = () => translations[getLang()];
+
 export function setLang(lang: Lang) {
   applyToDocument(lang);
   store.set(lang);

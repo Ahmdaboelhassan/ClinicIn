@@ -42,6 +42,12 @@ const ar: typeof en = {
   notFound: "الصفحة غير موجودة",
   lightMode: "التبديل إلى الوضع الفاتح",
   darkMode: "التبديل إلى الوضع الداكن",
+  success: "تم بنجاح",
+  warn: "تنبيه",
+  error: "خطأ",
+  info: "معلومة",
+  ok: "حسنًا",
+  networkError: "تعذر الاتصال بالخادم",
 };
 
 export default ar;
