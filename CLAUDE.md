@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Layout
 
-ClinicIn is a clinic management system in an early state: `Backend/` is an ABP Framework layered (DDD) solution on .NET 10 with SQL Server, and `Frontend/` is a React 19 + TypeScript + Vite app.
+ClinicIn is a clinic management system in an early state: `Backend/` is a layered ASP.NET Core 10 Web API with EF Core and SQL Server, and `Frontend/` is a React 19 + TypeScript + Vite app. The backend follows the structure of the ERPIN project: `ClinicIn.Domain` (entities, enums, repository interfaces) ← `ClinicIn.Services` (business services, DTOs) ← `ClinicIn.Infrastructure` (DbContext, repositories, Identity/JWT) ← `ClinicIn` (API host).
 
 ## Commands
 
@@ -12,20 +12,15 @@ ClinicIn is a clinic management system in an early state: `Backend/` is an ABP F
 
 ```bash
 dotnet build ClinicIn.slnx
-abp install-libs                                      # after cloning, or when client-side packages change
-dotnet run --project src/ClinicIn.DbMigrator          # apply migrations and seed data
-dotnet run --project src/ClinicIn.HttpApi.Host        # https://localhost:44358, Swagger at /swagger
-dotnet test ClinicIn.slnx
-dotnet test test/ClinicIn.EntityFrameworkCore.Tests --filter "FullyQualifiedName~SampleRepositoryTests"   # one class or method
+dotnet tool restore
+dotnet user-secrets set JWT:Key "<at least 32 characters>" --project ClinicIn          # once per machine
+dotnet user-secrets set SeedData:SuperAdmin:Password "<password>" --project ClinicIn   # once, before the first run
+dotnet ef database update --project ClinicIn.Infrastructure --startup-project ClinicIn
+dotnet run --project ClinicIn                                                          # https://localhost:44358
+dotnet ef migrations add <Name> --project ClinicIn.Infrastructure --startup-project ClinicIn
 ```
 
-New migration (run from `Backend/src/ClinicIn.EntityFrameworkCore`):
-
-```bash
-dotnet ef migrations add <Name>
-```
-
-The design-time factory reads the connection string from `../ClinicIn.DbMigrator/appsettings.json`, not from the host's settings. Apply migrations with the DbMigrator rather than `dotnet ef database update`, so that data is seeded too.
+There are no backend tests. `ClinicIn/ClinicIn.http` has sample requests. Sign in with clinic code `Admin` and user `superadmin`.
 
 ### Frontend (run from `Frontend/`)
 
@@ -35,41 +30,25 @@ npm run build     # type-check (tsc -b) and bundle
 npm run lint      # oxlint
 ```
 
-There is no frontend test runner.
+There is no frontend test runner. The dev server proxies `/api` to the backend.
 
-## Backend architecture
+## Backend rules
 
-Dependencies run `Domain.Shared` → `Domain` → `Application` → `HttpApi.Host`, with `Application.Contracts` (DTOs, service interfaces, permissions) between `Domain.Shared` and `Application`, and `EntityFrameworkCore` depending on `Domain`. Each project has an `AbpModule` class whose `[DependsOn]` list wires it in.
+- Services use `IUnitOfWork` / `IRepository<T>` (and `UserManager<AppUser>` for users), never the DbContext. A new entity needs: the entity, `I<X>Repository` + `<X>Repository`, a property on `IUnitOfWork`, a query filter in `AppDbContext.GlobalFilters.cs`, and a migration.
+- Services return `ResultResponse<T>` (built with `ResultFactory`); controllers derive from `ApiController` and call `Respond`. Messages come from `ClinicIn/Resources/{ar,en,fr}.json`, so add new keys to all three.
+- Services are registered in `ClinicIn.Services/DependencyInjection.cs`.
 
-- **API endpoints are generated**: `ClinicInHttpApiHostModule` registers conventional controllers for the `Application` assembly, so an application service becomes a REST endpoint without a controller. HTTP verbs come from method name prefixes.
-- **Mapping** uses Mapperly (`ClinicInApplicationMappers.cs`), not AutoMapper.
-- **One DbContext**: `ClinicInDbContext` replaces the Identity and Tenant Management DbContexts, so their tables can be joined with the clinic tables.
-- **Extending ABP's user**: `IdentityUser` has a `BranchId` foreign key to `Branch`. It is declared twice: as an extra property in `ClinicInModuleExtensionConfigurator` (Domain.Shared) and as an EF mapping in `ClinicInEfCoreEntityExtensionMappings`.
-- **Localization** files are in `Domain.Shared/Localization/ClinicIn/` (`en`, `ar`, `fr`).
+### Multi-tenancy
 
-### Entity conventions in this repo
+`Company` is the tenant (a clinic). Entities implementing `ICompanyScoped` are filtered by the `CompanyId` claim, and `AppDbContext` fills in `CompanyId`, audit fields and soft delete on save. **An entity without a filter is visible to every clinic.** Use `IgnoreQueryFilters()` only where there is no current company (login, token check, seed) or for super admin work across companies, and then filter explicitly.
 
-These differ from the generic ABP examples in `Backend/.cursor/rules/`; follow the existing code.
+### Roles and page permissions
 
-- Entities live in `Domain/Entities/` and use `int` keys through `ClinicInBaseEntity` (`FullAuditedEntityWithUser<int, IdentityUser>`, so deletes are soft) or `ClinicInBaseNamedEntity` (adds `Name` and `IsActive`).
-- They are plain classes with public setters. `AddDefaultRepositories(includeAllEntities: true)` gives every entity an `IRepository<T, int>`, including child entities such as `PatientHabit`.
-- Entities are registered as `DbSet`s with no `OnModelCreating` configuration, so their tables have no `App` prefix (`ClinicInConsts.DbTablePrefix` is unused by them).
-- Multi-tenancy is enabled (`MultiTenancyConsts.IsEnabled`), but the clinic entities do not implement `IMultiTenant`, so their rows are not filtered by tenant.
-
-## Tests
-
-xUnit with Shouldly, against in-memory SQLite. Test classes in `Application.Tests` and `Domain.Tests` are abstract and generic over the startup module; they only execute through a concrete subclass in `EntityFrameworkCore.Tests`. A new test class there needs a matching subclass, otherwise it never runs.
-
-## ABP rules
-
-`Backend/.cursor/rules/` holds the ABP guidelines (`framework/`, `template/app.mdc`). The main ones:
-
-- Application services use repositories, never the `DbContext`, and accept and return DTOs, never entities.
-- Use the base class properties (`Clock`, `CurrentUser`, `GuidGenerator`, `L`) instead of `DateTime.Now` or injecting those services.
-- Register services with `ITransientDependency` / `ISingletonDependency` rather than `AddScoped` and friends.
-- No MediatR or Minimal APIs.
-- Define permissions in `ClinicInPermissions` and `ClinicInPermissionDefinitionProvider`, and throw `BusinessException` with namespaced codes for domain rule violations.
+- `ERole` on `AppUser`: SuperAdmin, Admin, Doctor, Receptionist. Lower is stronger. Users are the staff, doctors included; patients are a separate table and do not sign in.
+- Pages: `SystemPages` (all, from `ESystemPages`) → `CompanyPages` (what a clinic has) → `UsersPages` (what a doctor or receptionist has). Admins get every company page; the super admin gets everything. `PageAccessService` is the only place that decides this.
+- Protect endpoints with `[HasPermission(ESystemPages.X)]` or `[HasPermission(ERole.X)]`. A new page needs a value in `ESystemPages` and in `Frontend/src/shared/pages.ts`, then has to be given to each clinic.
+- `TokenValidation` checks every token against the database, so deactivation, deletion, role and password changes apply on the next request. There are no refresh tokens.
 
 ## Frontend
 
-Still largely the Vite starter: `App.tsx` is the template page, the pages under `src/features/<feature>/pages/` are empty, and there is no router or API client yet. The React Compiler is enabled in `vite.config.ts`. The host's `appsettings.json` sets no `App:CorsOrigins`, so the dev server's origin must be added before the browser can call the API.
+Login, the clinic switcher and the Users page are connected to the API; the patient, doctor and portal pages are placeholders, and there are no branch or company screens. The React Compiler is enabled in `vite.config.ts`.

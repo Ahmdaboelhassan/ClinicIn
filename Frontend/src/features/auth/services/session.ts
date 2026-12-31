@@ -17,11 +17,9 @@ export function logout() {
   queryClient.clear();
 }
 
-// Super admin only: the backend ignores this for everyone else.
-export function openClinic(name: string) {
-  const session = getSession();
-  if (!session) return;
-  save({...session, openClinic: name});
+// Replaces the session with one for another clinic (super admin only).
+export function switchSession(session: Session) {
+  save(session);
   // Everything cached belongs to the previous clinic.
   queryClient.resetQueries();
 }

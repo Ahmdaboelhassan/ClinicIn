@@ -1,17 +1,17 @@
 import type {PageId} from "../../shared/pages";
 
-// Tokens come from the backend's OpenIddict server, the allowed pages from AuthAppService.
-export const Role = {SuperAdmin: "superadmin", Admin: "admin", Doctor: "Doctor", Receptionist: "Receptionist"} as const;
+// Mirrors ERole in the backend (ClinicIn.Domain/Enums/ERole.cs).
+export const Role = {SuperAdmin: 0, Admin: 1, Doctor: 2, Receptionist: 3} as const;
 
-export type Session = {
-  clinic: string; // tenant name used to sign in, empty for the host
-  openClinic?: string; // the clinic a super admin is looking at
-  accessToken: string;
-  refreshToken: string;
-  expiresAt: number;
+export type RoleId = (typeof Role)[keyof typeof Role];
+
+export type Access = {
   userName: string;
-  role: string;
-  pages: PageId[];
+  role: RoleId;
+  companyId: number; // the clinic being worked in; a super admin can change it
+  companyName: string;
+  userPagesIds: PageId[];
 };
 
-export type Tokens = Pick<Session, "clinic" | "accessToken" | "refreshToken" | "expiresAt">;
+// What Auth/Login and Auth/SelectCompany return.
+export type Session = Access & {token: string; expireOn: string};

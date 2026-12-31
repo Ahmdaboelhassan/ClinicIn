@@ -1,7 +1,7 @@
 import type {FormEvent} from "react";
 import {useMutation} from "@tanstack/react-query";
 import {Navigate} from "react-router";
-import {login} from "../../services/tokens";
+import {login} from "../../services/api";
 import {useSession} from "../../hooks/useSession";
 import {useI18n} from "../../../../i18n";
 
@@ -25,7 +25,7 @@ function Login() {
   return (
     <form className="flex flex-col gap-3 text-start" onSubmit={submit}>
       <h1 className="text-center">{t.logIn}</h1>
-      <input className={input} name="clinic" placeholder={t.clinicCode} aria-label={t.clinicCode} />
+      <input className={input} name="clinic" placeholder={t.clinicCode} aria-label={t.clinicCode} required />
       <input className={input} name="userName" placeholder={t.userName} aria-label={t.userName} autoComplete="username" required />
       <input className={input} name="password" type="password" placeholder={t.password} aria-label={t.password} autoComplete="current-password" required />
       {signIn.error && <p role="alert" className="text-red-600">{signIn.error.message}</p>}

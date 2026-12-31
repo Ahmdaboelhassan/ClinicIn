@@ -1,0 +1,20 @@
+{
+  "DefaultError": "حدث خطأ ما",
+  "InvalidUsernamePasswordCode": "رمز العيادة أو اسم المستخدم أو كلمة المرور غير صحيحة",
+  "LockedOut": "محاولات كثيرة. حاول بعد دقائق",
+  "InActiveCompany": "هذه العيادة غير مفعلة",
+  "InactiveUser": "هذا المستخدم غير مفعل",
+  "LoginSuccessfully": "تم تسجيل الدخول",
+  "NotAllowed": "غير مسموح لك بهذا الإجراء",
+  "CompanyNotFound": "العيادة غير موجودة",
+  "BranchNotFound": "الفرع غير موجود",
+  "UserNotFound": "المستخدم غير موجود",
+  "PatientNotFound": "المريض غير موجود",
+  "PageNotFound": "الصفحة غير موجودة",
+  "TenantCodeExist": "رمز العيادة مستخدم من قبل",
+  "UsernameIsRequired": "اسم المستخدم مطلوب",
+  "UsernameExist": "اسم المستخدم مستخدم من قبل",
+  "PasswordIsRequired": "كلمة المرور مطلوبة",
+  "PasswordTooShort": "يجب ألا تقل كلمة المرور عن 6 أحرف",
+  "InvalidRole": "اختر الدور"
+}

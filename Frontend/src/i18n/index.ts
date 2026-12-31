@@ -22,6 +22,8 @@ function applyToDocument(lang: Lang) {
 
 applyToDocument(toLang(store.get()));
 
+export const getLang = () => toLang(store.get());
+
 export function setLang(lang: Lang) {
   applyToDocument(lang);
   store.set(lang);

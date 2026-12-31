@@ -1,7 +1,7 @@
-import {useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery} from "@tanstack/react-query";
 import {api} from "../../../../features/auth/services/api";
-import {openClinic} from "../../../../features/auth/services/session";
-import {Role} from "../../../../features/auth/types";
+import {switchSession} from "../../../../features/auth/services/session";
+import {Role, type Session} from "../../../../features/auth/types";
 import {useSession} from "../../../../features/auth/hooks/useSession";
 import {useI18n} from "../../../../i18n";
 
@@ -12,18 +12,22 @@ function ClinicSelect() {
   const isSuperAdmin = session?.role === Role.SuperAdmin;
   const clinics = useQuery({
     queryKey: ["clinics"],
-    queryFn: () => api<{id: string; name: string}[]>("/api/app/auth/clinics"),
+    queryFn: () => api<{value: number; text: string}[]>("/api/v1/Companies/GetAllSelectList"),
     enabled: isSuperAdmin,
+  });
+  const select = useMutation({
+    mutationFn: (companyId: number) => api<Session>("/api/v1/Auth/SelectCompany", "POST", {companyId}),
+    onSuccess: switchSession,
   });
 
   if (!isSuperAdmin) return null;
 
   return (
-    <select aria-label={t.clinic} value={session.openClinic ?? ""} onChange={(e) => openClinic(e.target.value)}
+    <select aria-label={t.clinic} value={session.companyId} disabled={select.isPending}
+            onChange={(e) => select.mutate(Number(e.target.value))}
             className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[15px] text-heading">
-      <option value="">{t.mainClinic}</option>
       {clinics.data?.map((clinic) => (
-        <option key={clinic.id} value={clinic.name}>{clinic.name}</option>
+        <option key={clinic.value} value={clinic.value}>{clinic.text}</option>
       ))}
     </select>
   );

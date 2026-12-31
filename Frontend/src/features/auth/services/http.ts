@@ -1,3 +1,5 @@
+import {getLang} from "../../../i18n";
+
 export class ApiError extends Error {
   status: number;
 
@@ -7,13 +9,12 @@ export class ApiError extends Error {
   }
 }
 
-export function tenantHeader(clinic: string): Record<string, string> {
-  return clinic ? {__tenant: clinic} : {};
-}
-
-// Cookies are left out: the API is called with the bearer token only.
+// Every endpoint answers with {isSucceed, message, data}. Returns the data.
 export async function request<T>(url: string, init: RequestInit): Promise<T> {
-  const response = await fetch(url, {...init, credentials: "omit"});
+  const response = await fetch(url, {
+    ...init,
+    headers: {"Content-Type": "application/json", "Accept-Language": getLang(), ...init.headers},
+  });
   const text = await response.text();
   let body;
   try {
@@ -23,7 +24,7 @@ export async function request<T>(url: string, init: RequestInit): Promise<T> {
   }
 
   if (!response.ok) {
-    throw new ApiError(response.status, body?.error_description ?? body?.error?.message ?? response.statusText);
+    throw new ApiError(response.status, body?.message ?? body?.title ?? response.statusText);
   }
-  return body as T;
+  return body?.data as T;
 }

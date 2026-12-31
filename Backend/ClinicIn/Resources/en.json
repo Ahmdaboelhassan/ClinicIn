@@ -1,0 +1,20 @@
+{
+  "DefaultError": "Something went wrong",
+  "InvalidUsernamePasswordCode": "Wrong clinic code, user name or password",
+  "LockedOut": "Too many attempts. Try again in a few minutes",
+  "InActiveCompany": "This clinic is not active",
+  "InactiveUser": "This user is not active",
+  "LoginSuccessfully": "Signed in",
+  "NotAllowed": "You are not allowed to do this",
+  "CompanyNotFound": "Clinic not found",
+  "BranchNotFound": "Branch not found",
+  "UserNotFound": "User not found",
+  "PatientNotFound": "Patient not found",
+  "PageNotFound": "Page not found",
+  "TenantCodeExist": "This clinic code is already used",
+  "UsernameIsRequired": "User name is required",
+  "UsernameExist": "This user name is already used",
+  "PasswordIsRequired": "Password is required",
+  "PasswordTooShort": "The password needs at least 6 characters",
+  "InvalidRole": "Choose a role"
+}

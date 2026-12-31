@@ -1,0 +1,20 @@
+{
+  "DefaultError": "Une erreur est survenue",
+  "InvalidUsernamePasswordCode": "Code de clinique, nom ou mot de passe incorrect",
+  "LockedOut": "Trop de tentatives. Réessayez dans quelques minutes",
+  "InActiveCompany": "Cette clinique est inactive",
+  "InactiveUser": "Cet utilisateur est inactif",
+  "LoginSuccessfully": "Connecté",
+  "NotAllowed": "Action non autorisée",
+  "CompanyNotFound": "Clinique introuvable",
+  "BranchNotFound": "Agence introuvable",
+  "UserNotFound": "Utilisateur introuvable",
+  "PatientNotFound": "Patient introuvable",
+  "PageNotFound": "Page introuvable",
+  "TenantCodeExist": "Ce code de clinique est déjà utilisé",
+  "UsernameIsRequired": "Le nom d’utilisateur est obligatoire",
+  "UsernameExist": "Ce nom d’utilisateur existe déjà",
+  "PasswordIsRequired": "Le mot de passe est obligatoire",
+  "PasswordTooShort": "Le mot de passe doit contenir au moins 6 caractères",
+  "InvalidRole": "Choisissez un rôle"
+}

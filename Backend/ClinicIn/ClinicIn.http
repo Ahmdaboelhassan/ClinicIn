@@ -1,0 +1,30 @@
+@host = https://localhost:44358/api/v1
+@token = paste-the-token-from-login
+
+### Sign in as super admin
+POST {{host}}/Auth/Login
+Content-Type: application/json
+Accept-Language: en
+
+{ "tenantCode": "Admin", "userName": "superadmin", "password": "your-password" }
+
+### Create a clinic (super admin). Pages: 1 Patients, 2 Doctors, 3 Users, 4 Branches
+POST {{host}}/Companies/Create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "My Clinic", "tenantCode": "myclinic", "isActive": true, "pageIds": [1, 2, 3, 4] }
+
+### Work inside a clinic (super admin). Returns a new token.
+POST {{host}}/Auth/SelectCompany
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "companyId": 2 }
+
+### Create a user. Roles: 1 Admin, 2 Doctor, 3 Receptionist
+POST {{host}}/Users/Create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "userName": "reception", "password": "change-me-123", "role": 3, "isActive": true, "pageIds": [1] }
